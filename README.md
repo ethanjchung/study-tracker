@@ -16,3 +16,10 @@ This idea was founded when my friends and I were studying together, and we got i
 most time studying in the group. So I decided to track our studying for a week, but realized that logging and calculating hours 
 studied everyday into an excel spreadsheet was too much work.
 
+### User Stories
+- As a user, I want to be able to create a study session
+- As a user, I want to be able to add the amount of hours studied, the subject(s) of what I studied, what time I studied at, and the location of where I studied into my study session
+- As a user, I want to be able to view my average hours studied per day
+- As a user, I want to be able to see my most studied subject
+- As a user, I want to be able to see the location of where I study the most frequent
+- As a user, I want to be able to view a leaderboard showing who studied the longest out of my friends and I
