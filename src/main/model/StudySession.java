@@ -1,5 +1,6 @@
 package model;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
 
 public class StudySession {
@@ -17,31 +18,26 @@ public class StudySession {
 
     //EFFECTS: returns the study session's subject
     public String getSubject() {
-        //stub
-        return null; 
+        return this.subject;
     }
 
     //EFFECTS: returns the study session's duration (in minutes)
     public int getDuration() {
-        //stub
-        return -1;
+        return (int) Duration.between(startTime, endTime).toMinutes();
     }
-
+    
     //EFFECTS: returns the study session's start time
     public LocalDateTime getStartTime() {
-        //stub
-        return null;
+        return this.startTime;
     }
 
     //EFFECTS: returns the study session's end time
     public LocalDateTime getEndTime() {
-        //stub
-        return null;
+        return this.endTime;
     }
 
     //EFFECTS: returns the study session's location
     public String getLocation() {
-        //stub
-        return null;
+        return this.location;
     }
 }
