@@ -16,24 +16,21 @@ public class User {
     //MODIFIES: this
     //EFFECTS: adds study session to this user's history
     public void addSession(StudySession s) {
-        //stub
+        sessions.add(s);
     }
 
     //EFFECTS: returns the user's ID
     public String getUserId() {
-        //stub
-        return null;
+        return userId;
     }
 
     //EFFECTS: returns the user's display name
     public String getDisplayName() {
-        //stub
-        return null;
+        return displayName;
     }
 
     //EFFECTS: returns all the user's sessions
     public List<StudySession> getSessions() {
-        //stub
-        return null;
+        return sessions;
     }
 }
