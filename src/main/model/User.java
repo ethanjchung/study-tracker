@@ -10,7 +10,7 @@ public class User {
     public User(String userId, String displayName, List<StudySession> sessions) {
         this.userId = userId;
         this.displayName = displayName;
-        this.sessions = sessions;
+        this.sessions = sessions;  
     }
 
     //MODIFIES: this
@@ -32,5 +32,52 @@ public class User {
     //EFFECTS: returns all the user's sessions
     public List<StudySession> getSessions() {
         return sessions;
+    }
+
+    //EFFECTS: returns total hours studied across all study sessions
+    public double getTotalHours() {
+        double total = 0;
+        for (StudySession s : sessions) {
+            total += s.getDuration() / 60.0;
+        }
+        return total;
+    }
+
+    //EFFECTS: returns the longest study session for this user, null if there are no sessions
+    public StudySession getLongestSession() {
+        if (sessions.isEmpty()) {
+            return null;
+        }
+        StudySession longest = sessions.get(0);
+        for (StudySession s : sessions) {
+            if (s.getDuration() > longest.getDuration()) {
+                longest = s;
+            }
+        }
+        return longest;
+    }
+
+    //MODIFIES: this
+    //EFFECTS: removes given study session from user's history
+    public void removeSession(StudySession s) {
+        sessions.remove(s);
+    }
+
+    //EFFECTS: gets average duration of all the user's study sessions, returns 0 if there are 0 sessions.
+    public double getAverageDuration() {
+        if (sessions.isEmpty()) {
+            return 0;
+        }
+        double total = 0;
+        for (StudySession s : sessions) {
+            total += s.getDuration();
+        }
+        return total / sessions.size();
+    }
+
+    @Override
+    public String toString() {
+        return "User ID: " + userId + ", Name: " + displayName +
+            ", Total Hours: " + String.format("%.2f", getTotalHours());
     }
 }
