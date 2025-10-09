@@ -33,4 +33,35 @@ public class User {
     public List<StudySession> getSessions() {
         return sessions;
     }
+
+    //EFFECTS: returns total hours studied across all study sessions
+    public double getTotalHours() {
+       return 0.0;
+       //stub
+    }
+
+    //EFFECTS: returns the longest study session for this user, null if there are no sessions
+    public StudySession getLongestSession() {
+       return null;
+       //stub
+    }
+
+    //MODIFIES: this
+    //EFFECTS: removes given study session from user's history
+    public void removeSession(StudySession s) {
+        //stub
+    }
+
+    //EFFECTS: gets average duration of all the user's study sessions, returns 0 if there are 0 sessions.
+    public double getAverageDuration() {
+       return 0.0;
+       //stub
+    }
+
+    @Override
+    public String toString() {
+        return "";
+        //stub
+    }
+
 }
