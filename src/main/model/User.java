@@ -36,32 +36,48 @@ public class User {
 
     //EFFECTS: returns total hours studied across all study sessions
     public double getTotalHours() {
-       return 0.0;
-       //stub
+        double total = 0;
+        for (StudySession s : sessions) {
+            total += s.getDuration() / 60.0;
+        }
+        return total;
     }
 
     //EFFECTS: returns the longest study session for this user, null if there are no sessions
     public StudySession getLongestSession() {
-       return null;
-       //stub
+        if (sessions.isEmpty()) {
+            return null;
+        }
+        StudySession longest = sessions.get(0);
+        for (StudySession s : sessions) {
+            if (s.getDuration() > longest.getDuration()) {
+                longest = s;
+            }
+        }
+        return longest;
     }
 
     //MODIFIES: this
     //EFFECTS: removes given study session from user's history
     public void removeSession(StudySession s) {
-        //stub
+        sessions.remove(s);
     }
 
-    //EFFECTS: gets average duration of all the user's study sessions, returns 0 if there are 0 sessions.
+    //EFFECTS: gets average duration of all the user's study sessions in hours, returns 0 if there are 0 sessions.
     public double getAverageDuration() {
-       return 0.0;
-       //stub
+        if (sessions.isEmpty()) {
+            return 0;
+        }
+        double total = 0;
+        for (StudySession s : sessions) {
+            total += s.getDuration();
+        }
+        return (total / sessions.size()) / 60;
     }
 
     @Override
     public String toString() {
-        return "";
-        //stub
+        return "User ID: " + userId + ", Name: " + displayName +
+            ", Total Hours: " + String.format("%.2f", getTotalHours());
     }
-
 }
