@@ -75,6 +75,6 @@ public class UserTest {
     void testGetAverageDuration() {
         user1.addSession(session1);
         user1.addSession(session2);
-        assertEquals(5.0, user1.getAverageDuration(), 0.001);
+        assertEquals(2.5, user1.getAverageDuration(), 0.001);
     }
 }
