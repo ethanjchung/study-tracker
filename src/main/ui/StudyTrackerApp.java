@@ -10,8 +10,6 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Scanner;
 
 // Study tracker application
@@ -136,7 +134,7 @@ public class StudyTrackerApp {
 
     // EFFECTS: prints a numbered list of users
     private void doListUsers() {
-        var users = tracker.getUsers();
+        ArrayList<User> users = (ArrayList<User>) tracker.getUsers();
         if (users.isEmpty()) {
             System.out.println("No users in the system.");
             return;
@@ -144,7 +142,7 @@ public class StudyTrackerApp {
         System.out.println("\nUsers:");
         for (int i = 0; i < users.size(); i++) {
             User u = users.get(i);
-            System.out.printf("%2d. %s (@%s) — sessions: %d — totalHours: %.2f\n",
+            System.out.printf("%2d. %s (@%s) - sessions: %d - totalHours: %.2f\n",
                     i + 1, u.getDisplayName(), u.getUserId(), u.getSessions().size(), u.getTotalHours());
         }
     }
@@ -200,7 +198,7 @@ public class StudyTrackerApp {
         if (u == null) {
             return;
         }
-        var sessions = u.getSessions();
+        ArrayList<StudySession> sessions = (ArrayList<StudySession>) u.getSessions();
         if (sessions.isEmpty()) {
             System.out.println("No sessions for @" + u.getUserId());
             return;
@@ -210,7 +208,7 @@ public class StudyTrackerApp {
         int i = 1;
         for (StudySession s : sessions) {
             long mins = Duration.between(s.getStartTime(), s.getEndTime()).toMinutes();
-            System.out.printf("%2d. %s — %s to %s — %s — %.2f h\n",
+            System.out.printf("%2d. %s - %s to %s - %s - %.2f h\n",
                     i++,
                     s.getSubject(),
                     s.getStartTime(),
@@ -227,7 +225,7 @@ public class StudyTrackerApp {
             return;
         }
 
-        double totalHours = u.getTotalHours(); // provided by your model
+        double totalHours = u.getTotalHours();
         double avgPerDay = computeAverageHoursPerDay(u);
 
         System.out.printf("Stats for %s (@" + u.getUserId() + ")\n", u.getDisplayName());
@@ -241,13 +239,7 @@ public class StudyTrackerApp {
         if (u == null) {
             return;
         }
-
-        var res = mostStudiedSubject(u);
-        if (res == null) {
-            System.out.println("No sessions found.");
-        } else {
-            System.out.printf("Most studied subject: %s (%.2f hours)\n", res.subject, res.minutes / 60.0);
-        }
+        System.out.println(mostStudiedSubject(u));
     }
 
     // EFFECTS: prompts for userId and prints the most frequent location (label + count)
@@ -256,18 +248,12 @@ public class StudyTrackerApp {
         if (u == null) {
             return;
         }
-
-        var res = mostFrequentLocation(u);
-        if (res == null) {
-            System.out.println("No sessions found.");
-        } else {
-            System.out.printf("Most frequent location: %s (%d sessions)\n", res.location, res.count);
-        }
+        System.out.println(mostFrequentLocation(u));
     }
 
     // EFFECTS: prints leaderboard across all users sorted by total hours descending
     private void doLeaderboard() {
-        var users = new ArrayList<>(tracker.getUsers());
+        ArrayList<User> users = new ArrayList<>(tracker.getUsers());
         if (users.isEmpty()) {
             System.out.println("No users.");
             return;
@@ -277,7 +263,7 @@ public class StudyTrackerApp {
         System.out.println("\nLeaderboard (by total hours):");
         int rank = 1;
         for (User u : users) {
-            System.out.printf("%2d. %s (@%s) — %.2f h\n",
+            System.out.printf("%2d. %s (@%s) - %.2f h\n",
                     rank++, u.getDisplayName(), u.getUserId(), u.getTotalHours());
         }
     }
@@ -296,8 +282,10 @@ public class StudyTrackerApp {
 
     // EFFECTS: returns average hours per day over the calendar span [minDate..maxDate] of the user's sessions
     private double computeAverageHoursPerDay(User u) {
-        var sessions = u.getSessions();
-        if (sessions.isEmpty()) return 0.0;
+        ArrayList<StudySession> sessions = (ArrayList<StudySession>) u.getSessions();
+        if (sessions.isEmpty()) {
+            return 0.0;
+        }
 
         LocalDate minD = null, maxD = null;
         long totalMinutes = 0;
@@ -318,81 +306,86 @@ public class StudyTrackerApp {
         return (totalMinutes / 60.0) / days;
     }
 
-    // EFFECTS: returns a 2-element array [subjectName, minutesAsInt] for most studied subject;
-    private Object[] mostStudiedSubject(User u) {
-        Map<String, Integer> minutesBySubject = new HashMap<>();
-        for (StudySession s : u.getSessions()) {
-            String key = (s.getSubject() == null ? "" : s.getSubject().trim().toLowerCase());
+    // EFFECTS: returns a message about most studied subject of user
+    private String mostStudiedSubject(User u) {
+        ArrayList<StudySession> sessions = (ArrayList<StudySession>) u.getSessions();
+    if (sessions.isEmpty()) {
+        return "No sessions found.";
+    }
+
+    // make a list of subjects and total minutes
+    ArrayList<String> subjects = new ArrayList<>();
+    ArrayList<Integer> minutesList = new ArrayList<>();
+
+    for (StudySession s : sessions) {
+        String subject = s.getSubject();
+            if (subject == null || subject.isEmpty()) {
+                continue;
+            }
+
             int mins = (int) Math.max(0, Duration.between(s.getStartTime(), s.getEndTime()).toMinutes());
-            minutesBySubject.merge(key, mins, Integer::sum);
-        }
-        if (minutesBySubject.isEmpty()) {
-            return null;
-        }
 
-        String best = null;
-        int bestMin = -1;
-        for (Map.Entry<String, Integer> e : minutesBySubject.entrySet()) {
-            if (e.getValue() > bestMin) {
-                best = e.getKey();
-                bestMin = e.getValue();
+            int index = subjects.indexOf(subject);
+            if (index == -1) {
+                subjects.add(subject);
+                minutesList.add(mins);
+            } else {
+                minutesList.set(index, minutesList.get(index) + mins);
             }
         }
-        return new Object[] { best, bestMin };
+        if (subjects.isEmpty()) {
+            return "No valid subjects found.";
     }
 
-    // EFFECTS: returns a 2-element array [locationLabel, countAsInt] for most frequent location;
-    private Object[] mostFrequentLocation(User u) {
-        Map<String, Integer> counts = new HashMap<>();
-        for (StudySession s : u.getSessions()) {
-            String key = (s.getLocation() == null ? "" : s.getLocation().trim().toLowerCase());
-            counts.merge(key, 1, Integer::sum);
+    // find the subject with the most minutes
+    int maxIndex = 0;
+    for (int i = 1; i < subjects.size(); i++) {
+        if (minutesList.get(i) > minutesList.get(maxIndex)) {
+            maxIndex = i;
         }
-        if (counts.isEmpty()) {
-            return null;
-        }
-        String best = null;
-        int bestCount = -1;
-        for (Map.Entry<String, Integer> e : counts.entrySet()) {
-            if (e.getValue() > bestCount) {
-                best = e.getKey();
-                bestCount = e.getValue();
+    }
+
+    String bestSubject = subjects.get(maxIndex);
+    int totalMinutes = minutesList.get(maxIndex);
+
+    return String.format("Most studied subject: %s (%.2f hours)", bestSubject, totalMinutes / 60.0);
+    }
+
+    // EFFECTS: returns a message about most frequent location
+    private String mostFrequentLocation(User u) {
+        ArrayList<StudySession> sessions = (ArrayList<StudySession>) u.getSessions();
+    if (sessions.isEmpty()) {
+        return "No sessions found.";
+    }
+    ArrayList<String> locations = new ArrayList<>();
+    ArrayList<Integer> counts = new ArrayList<>();
+
+    for (StudySession s : sessions) {
+        String location = s.getLocation();
+            if (location == null || location.isEmpty()) {
+                continue;
+            }
+
+            int index = locations.indexOf(location);
+            if (index == -1) {
+                locations.add(location);
+                counts.add(1);
+            } else {
+                counts.set(index, counts.get(index) + 1);
             }
         }
-        return new Object[] {best, bestCount};
-    }
-
-    // EFFECTS: computes total hours across all sessions for the given user
-    // NOTE: If your User already has getTotalHours(), you can call that instead.
-    private double computeTotalHours(User u) {
-        long totalMin = 0;
-        for (StudySession s : u.getSessions()) {
-            totalMin += Math.max(0, Duration.between(s.getStartTime(), s.getEndTime()).toMinutes());
+        if (locations.isEmpty()) {
+            return "No valid locations found.";
         }
-        return totalMin / 60.0;
-    }
+        int maxIndex = 0;
+        for (int i = 1; i < locations.size(); i++) {
+            if (counts.get(i) > counts.get(maxIndex)) {
+                maxIndex = i;
+            }
+        }
+        String bestLocation = locations.get(maxIndex);
+        int count = counts.get(maxIndex);
 
-    // EFFECTS: parses "YYYY-MM-DD" and "HH:MM" into a LocalDateTime
-    private LocalDateTime parseDateTime(String date, String time) {
-        LocalDate d = LocalDate.parse(date);
-        LocalTime t = LocalTime.parse(time);
-        return LocalDateTime.of(d, t);
-    }
-
-    // EFFECTS: returns a readable string for duration
-    private String formatDuration(Duration d) {
-        return String.format("%.2f h", d.toMinutes() / 60.0);
-    }
-
-    // EFFECTS: prints one session in a single-line format
-    private void printSession(StudySession s, int indexOneBased) {
-        Duration dur = Duration.between(s.getStartTime(), s.getEndTime());
-        System.out.printf("%2d. %s — %s to %s — %s — %s%n",
-                indexOneBased,
-                s.getSubject(),
-                s.getStartTime(),
-                s.getEndTime().toLocalTime(),
-                s.getLocation(),
-                formatDuration(dur));
+        return String.format("Most frequent location: %s (%d sessions)", bestLocation, count);
     }
 }
