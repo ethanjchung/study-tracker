@@ -13,18 +13,22 @@ private List<User> users;
     //MODIFIES: this
     //EFFECTS: adds user to the system
     public void addUser(User user) {
-        //stub
+        users.add(user);
     }
 
     //returns user with given User ID, null if not found
-    public User findUber(String userId) {
-        //stub
+    public User findUser(String userId) {
+        for (User u : users) {
+            if (u.getUserId().equals(userId)) {
+                return u;
+            }
+        }
         return null;
     }
 
     //EFFECTS: returns all users in the system
     public List<User> getUsers() {
-        return null;
+        return users;
     }
 }
 

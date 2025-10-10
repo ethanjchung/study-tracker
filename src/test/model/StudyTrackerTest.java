@@ -18,6 +18,7 @@ public class StudyTrackerTest {
     void runBefore() {
         user1 = new User("ethanchung", "Ethan", new ArrayList<StudySession>());
         user2 = new User("jadenchung", "Jaden", new ArrayList<StudySession>());
+        users = new StudyTracker();
     }
 
     @Test
