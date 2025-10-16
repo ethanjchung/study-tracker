@@ -152,13 +152,13 @@ public class StudyTrackerApp {
     // then constructs StudySession and adds to that user's sessions
     private void doAddSession() {
         User u = promptUser("Enter userId to add a session to");
-        if (u == null) return;
-
+        if (u == null) {
+            return;
+        }
         System.out.print("Subject (e.g., Math 200): ");
         String subject = input.next().trim();
         System.out.print("Location (e.g., UBC Library): ");
         String location = input.next().trim();
-
         System.out.print("Date (YYYY-MM-DD): ");
         String dateStr = input.next().trim();
         System.out.print("Start time (HH:MM, 24h): ");
@@ -169,6 +169,7 @@ public class StudyTrackerApp {
         LocalDate date;
         LocalTime startTime;
         LocalTime endTime;
+
         try {
             date = LocalDate.parse(dateStr);
             startTime = LocalTime.parse(startStr);
@@ -286,8 +287,9 @@ public class StudyTrackerApp {
         if (sessions.isEmpty()) {
             return 0.0;
         }
-
-        LocalDate minD = null, maxD = null;
+        
+        LocalDate minD = null;
+        LocalDate maxD = null;
         long totalMinutes = 0;
         for (StudySession s : sessions) {
             LocalDate d = s.getStartTime().toLocalDate();
@@ -309,20 +311,18 @@ public class StudyTrackerApp {
     // EFFECTS: returns a message about most studied subject of user
     private String mostStudiedSubject(User u) {
         ArrayList<StudySession> sessions = (ArrayList<StudySession>) u.getSessions();
-    if (sessions.isEmpty()) {
-        return "No sessions found.";
-    }
+        if (sessions.isEmpty()) {
+            return "No sessions found.";
+        }
 
-    // make a list of subjects and total minutes
-    ArrayList<String> subjects = new ArrayList<>();
-    ArrayList<Integer> minutesList = new ArrayList<>();
+        ArrayList<String> subjects = new ArrayList<>();
+        ArrayList<Integer> minutesList = new ArrayList<>();
 
-    for (StudySession s : sessions) {
-        String subject = s.getSubject();
+        for (StudySession s : sessions) {
+            String subject = s.getSubject();
             if (subject == null || subject.isEmpty()) {
                 continue;
             }
-
             int mins = (int) Math.max(0, Duration.between(s.getStartTime(), s.getEndTime()).toMinutes());
 
             int index = subjects.indexOf(subject);
@@ -335,37 +335,33 @@ public class StudyTrackerApp {
         }
         if (subjects.isEmpty()) {
             return "No valid subjects found.";
-    }
-
-    // find the subject with the most minutes
-    int maxIndex = 0;
-    for (int i = 1; i < subjects.size(); i++) {
-        if (minutesList.get(i) > minutesList.get(maxIndex)) {
-            maxIndex = i;
         }
-    }
+        int maxIndex = 0;
+        for (int i = 1; i < subjects.size(); i++) {
+            if (minutesList.get(i) > minutesList.get(maxIndex)) {
+                maxIndex = i;
+            }
+        }
+        String bestSubject = subjects.get(maxIndex);
+        int totalMinutes = minutesList.get(maxIndex);
 
-    String bestSubject = subjects.get(maxIndex);
-    int totalMinutes = minutesList.get(maxIndex);
-
-    return String.format("Most studied subject: %s (%.2f hours)", bestSubject, totalMinutes / 60.0);
+        return String.format("Most studied subject: %s (%.2f hours)", bestSubject, totalMinutes / 60.0);
     }
 
     // EFFECTS: returns a message about most frequent location
     private String mostFrequentLocation(User u) {
         ArrayList<StudySession> sessions = (ArrayList<StudySession>) u.getSessions();
-    if (sessions.isEmpty()) {
-        return "No sessions found.";
-    }
-    ArrayList<String> locations = new ArrayList<>();
-    ArrayList<Integer> counts = new ArrayList<>();
+        if (sessions.isEmpty()) {
+            return "No sessions found.";
+        }
+        ArrayList<String> locations = new ArrayList<>();
+        ArrayList<Integer> counts = new ArrayList<>();
 
-    for (StudySession s : sessions) {
-        String location = s.getLocation();
+        for (StudySession s : sessions) {
+            String location = s.getLocation();
             if (location == null || location.isEmpty()) {
                 continue;
             }
-
             int index = locations.indexOf(location);
             if (index == -1) {
                 locations.add(location);
@@ -385,7 +381,6 @@ public class StudyTrackerApp {
         }
         String bestLocation = locations.get(maxIndex);
         int count = counts.get(maxIndex);
-
         return String.format("Most frequent location: %s (%d sessions)", bestLocation, count);
     }
 }
