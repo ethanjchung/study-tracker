@@ -1,6 +1,7 @@
 package model;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDateTime;
@@ -54,7 +55,21 @@ public class UserTest {
     }
 
     @Test
+    void testGetTotalHours() {
+        user1.addSession(session1);
+        user1.addSession(session1);
+        user1.addSession(session2);
+
+        assertEquals(7.0, user1.getTotalHours());
+
+
+
+    }
+
+    @Test
     void testGetLongestSession() {
+
+        assertNull(user1.getLongestSession());
         user1.addSession(session1);
         user1.addSession(session2);
         
@@ -74,10 +89,24 @@ public class UserTest {
         assertTrue(user1.getSessions().isEmpty());
     }
 
+
     @Test
     void testGetAverageDuration() {
+        assertEquals(0, user1.getAverageDuration());
+
         user1.addSession(session1);
         user1.addSession(session2);
         assertEquals(2.5, user1.getAverageDuration(), 0.001);
+    }
+
+    @Test
+    void testToString() {
+        String expected = "User ID: ethanchung, Name: Ethan, Total Hours: 0.00";
+        assertEquals(expected, user1.toString());
+
+        user1.addSession(session1);
+
+        String expected2 = "User ID: ethanchung, Name: Ethan, Total Hours: 2.00";
+        assertEquals(expected2, user1.toString());
     }
 }
