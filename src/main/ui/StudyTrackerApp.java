@@ -12,10 +12,16 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Scanner;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 // Study tracker application
+@ExcludeFromJacocoGeneratedReport
 public class StudyTrackerApp {
     private StudyTracker tracker;
     private Scanner input;
+    private LocalDate date;
+    private LocalTime startTime;
+    private LocalTime endTime;
 
     // EFFECTS: runs the study tracker application
     public StudyTrackerApp() {
@@ -135,10 +141,12 @@ public class StudyTrackerApp {
     // EFFECTS: prints a numbered list of users
     private void doListUsers() {
         ArrayList<User> users = (ArrayList<User>) tracker.getUsers();
+
         if (users.isEmpty()) {
             System.out.println("No users in the system.");
             return;
         }
+        
         System.out.println("\nUsers:");
         for (int i = 0; i < users.size(); i++) {
             User u = users.get(i);
@@ -166,10 +174,6 @@ public class StudyTrackerApp {
         System.out.print("End time (HH:MM, 24h): ");
         String endStr = input.next().trim();
 
-        LocalDate date;
-        LocalTime startTime;
-        LocalTime endTime;
-
         try {
             date = LocalDate.parse(dateStr);
             startTime = LocalTime.parse(startStr);
@@ -181,6 +185,7 @@ public class StudyTrackerApp {
 
         LocalDateTime start = LocalDateTime.of(date, startTime);
         LocalDateTime end = LocalDateTime.of(date, endTime);
+
         if (!end.isAfter(start)) {
             System.out.println("End must be after start.");
             return;
@@ -188,6 +193,7 @@ public class StudyTrackerApp {
 
         StudySession s = new StudySession(subject, start, end, location);
         u.addSession(s);
+
         long mins = Duration.between(start, end).toMinutes();
         System.out.printf("Added session: %s @ %s for %.2f hours\n", subject, location, mins / 60.0);
         System.out.printf("New total hours for %s: %.2f\n", u.getDisplayName(), u.getTotalHours());
@@ -287,7 +293,7 @@ public class StudyTrackerApp {
         if (sessions.isEmpty()) {
             return 0.0;
         }
-        
+
         LocalDate minD = null;
         LocalDate maxD = null;
         long totalMinutes = 0;

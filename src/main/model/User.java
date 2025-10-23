@@ -77,7 +77,7 @@ public class User {
 
     @Override
     public String toString() {
-        return "User ID: " + userId + ", Name: " + displayName +
-            ", Total Hours: " + String.format("%.2f", getTotalHours());
+        return "User ID: " + userId + ", Name: " + displayName
+            + ", Total Hours: " + String.format("%.2f", getTotalHours());
     }
 }

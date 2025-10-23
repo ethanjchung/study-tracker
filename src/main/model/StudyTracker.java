@@ -4,7 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class StudyTracker {
-private List<User> users;   
+
+    private List<User> users;
     
     public StudyTracker() {
         users = new ArrayList<>();
