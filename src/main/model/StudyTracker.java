@@ -3,6 +3,10 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+// Represents a study tracker that has a list of all users
 public class StudyTracker {
 
     private List<User> users;
@@ -30,6 +34,16 @@ public class StudyTracker {
     //EFFECTS: returns all users in the system
     public List<User> getUsers() {
         return users;
+    }
+
+    public JSONObject toJson() {
+        return null;
+        //stub
+    }
+
+    private JSONArray usersToJson() {
+        return null;
+        //stub
     }
 }
 

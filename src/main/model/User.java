@@ -2,6 +2,10 @@ package model;
 
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+// Represents a user with a userID, display name, and a list of study sessions
 public class User {
     private String userId;
     private String displayName;
@@ -12,6 +16,7 @@ public class User {
         this.displayName = displayName;
         this.sessions = sessions;
     }
+
 
     //MODIFIES: this
     //EFFECTS: adds study session to this user's history
@@ -80,4 +85,16 @@ public class User {
         return "User ID: " + userId + ", Name: " + displayName
             + ", Total Hours: " + String.format("%.2f", getTotalHours());
     }
+
+    public JSONObject toJson() {
+        return null;
+        //stub
+    }
+
+    // EFFECTS: returns sessions in this user as a JSON array
+    private JSONArray sessionsToJson() {
+       return null;
+       //stub
+    }
+
 }

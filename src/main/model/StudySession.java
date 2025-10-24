@@ -3,6 +3,9 @@ package model;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
+import org.json.JSONObject;
+
+// Represents a study session with a subject, start time, end time, and location
 public class StudySession {
     private String subject;
     private LocalDateTime startTime;
@@ -40,4 +43,10 @@ public class StudySession {
     public String getLocation() {
         return this.location;
     }
+
+    public JSONObject toJson() {
+        return null;
+        //stub
+    }
+
 }
