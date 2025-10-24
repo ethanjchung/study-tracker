@@ -23,3 +23,7 @@ studied everyday into an excel spreadsheet was too much work.
 - As a user, I want to be able to see my most studied subject
 - As a user, I want to be able to see the location of where I study the most frequent
 - As a user, I want to be able to view a leaderboard showing who studied the longest out of my friends and I
+
+
+- As a user, I want to have the option to be able to to save all my study sessions and users to file
+- As a user, I want to have the option to reload all my saved study sessions and users from file
