@@ -5,7 +5,9 @@
     ],
     "java.project.outputPath": "bin",
     "java.project.referencedLibraries": [
-        "lib/**/*.jar"
+        "/Users/ethanchung/Documents/CPSC 210/ProjectStarter/lib/JacocoExcludeFromReportAnnotation.jar",
+        "/Users/ethanchung/Documents/CPSC 210/ProjectStarter/lib/junit-platform-console-standalone-1.10.2.jar",
+        "/Users/ethanchung/Documents/CPSC 210/ProjectStarter/lib/json-20250517.jar"
     ],
     "java.checkstyle.configuration": "${workspaceFolder}/checkstyle.xml",
     "java.checkstyle.version": "10.2"

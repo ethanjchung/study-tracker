@@ -1,0 +1,22 @@
+{"users": [
+    {
+        "sessions": [{
+            "subject": "CPSC 210",
+            "startTime": "2025-10-23T15:00",
+            "location": "IKB Library",
+            "endTime": "2025-10-23T18:00"
+        }],
+        "displayName": "Ethan",
+        "userId": "ethanchung"
+    },
+    {
+        "sessions": [{
+            "subject": "JAPN 100",
+            "startTime": "2025-10-23T16:00",
+            "location": "Walter Gage",
+            "endTime": "2025-10-23T19:00"
+        }],
+        "displayName": "Yehna",
+        "userId": "yehnapark"
+    }
+]}
