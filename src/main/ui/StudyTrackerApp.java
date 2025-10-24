@@ -12,6 +12,11 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Scanner;
 
+import persistence.JsonReader;
+import persistence.JsonWriter;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 // Represents a Study tracker application
@@ -22,6 +27,9 @@ public class StudyTrackerApp {
     private LocalDate date;
     private LocalTime startTime;
     private LocalTime endTime;
+    private static final String JSON_STORE = "./data/studytracker.json";
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     // EFFECTS: runs the study tracker application
     public StudyTrackerApp() {
@@ -54,6 +62,8 @@ public class StudyTrackerApp {
         tracker = new StudyTracker();
         input = new Scanner(System.in);
         input.useDelimiter("\r?\n|\r");
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
     }
 
     // EFFECTS: displays menu of options to user
@@ -76,6 +86,8 @@ public class StudyTrackerApp {
         System.out.println("\ttopsubj -> most studied subject for a user");
         System.out.println("\ttoploc  -> most frequent study location for a user");
         System.out.println("\tlb   -> leaderboard (by total hours)");
+        System.out.println("\ts    -> save all to file");
+        System.out.println("\tl    -> load all from file");
         System.out.println("\tq    -> quit");
         System.out.print("> ");
     }
@@ -99,6 +111,10 @@ public class StudyTrackerApp {
             doMostFrequentLocation();
         } else if (command.equals("lb")) {
             doLeaderboard();
+        } else if (command.equals("s")) {
+            saveTracker();
+        } else if (command.equals("l")) {
+            loadTracker();
         } else {
             System.out.println("Selection not valid! Try again.");
         }
@@ -384,11 +400,23 @@ public class StudyTrackerApp {
 
     // EFFECTS: saves the tracker to file
     private void saveTracker() {
-        //stub
+        try {
+            jsonWriter.open();
+            jsonWriter.write(tracker);
+            jsonWriter.close();
+            System.out.println("Saved " + tracker.getUsers().size() + " users to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
     }
 
     // EFFECTS: loads the tracker from file
     private void loadTracker() {
-        //stub
+        try {
+            tracker = jsonReader.read();
+            System.out.println("Loaded " + tracker.getUsers().size() + " users from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
     }
 }
