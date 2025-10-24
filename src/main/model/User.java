@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-import persistence.Writable;
 
 // Represents a user with a userID, display name, and a list of study sessions
 public class User {
