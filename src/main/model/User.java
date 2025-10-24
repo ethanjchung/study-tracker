@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
+import persistence.Writable;
 
 // Represents a user with a userID, display name, and a list of study sessions
 public class User {
@@ -87,14 +88,20 @@ public class User {
     }
 
     public JSONObject toJson() {
-        return null;
-        //stub
+        JSONObject json = new JSONObject();
+        json.put("userId", userId);
+        json.put("displayName", displayName);
+        json.put("sessions", sessionsToJson());
+        return json;
     }
 
     // EFFECTS: returns sessions in this user as a JSON array
     private JSONArray sessionsToJson() {
-       return null;
-       //stub
+        JSONArray jsonArray = new JSONArray();
+        for (StudySession s : sessions) {
+            jsonArray.put(s.toJson());
+        }
+        return jsonArray;
     }
 
 }

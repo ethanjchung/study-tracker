@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
+import persistence.Writable;
 
 // Represents a study tracker that has a list of all users
 public class StudyTracker {
@@ -37,13 +38,17 @@ public class StudyTracker {
     }
 
     public JSONObject toJson() {
-        return null;
-        //stub
+        JSONObject json = new JSONObject();
+        json.put("users", usersToJson());
+        return json;
     }
 
     private JSONArray usersToJson() {
-        return null;
-        //stub
+        JSONArray jsonArray = new JSONArray();
+        for (User u : users) {
+            jsonArray.put(u.toJson());
+        }
+        return jsonArray;
     }
 }
 

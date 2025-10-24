@@ -45,8 +45,12 @@ public class StudySession {
     }
 
     public JSONObject toJson() {
-        return null;
-        //stub
+        JSONObject json = new JSONObject();
+        json.put("subject", subject);
+        json.put("startTime", startTime);
+        json.put("endTime", endTime);
+        json.put("location", location);
+        return json;
     }
 
 }
