@@ -80,8 +80,8 @@ public class JsonWriterTest extends JsonTest {
             assertEquals(1, s1.size());
             StudySession ss1 = s1.get(0);
             assertEquals("CPSC 210", ss1.getSubject());
-            assertEquals("2025-10-23T15:00", ss1.getStartTime());
-            assertEquals("2025-10-23T18:00", ss1.getEndTime());
+            assertEquals(LocalDateTime.parse("2025-10-23T15:00"), ss1.getStartTime());
+            assertEquals(LocalDateTime.parse("2025-10-23T18:00"), ss1.getEndTime());
             assertEquals("IKB Library", ss1.getLocation());
 
             User u2 = users.get(1);
@@ -91,8 +91,8 @@ public class JsonWriterTest extends JsonTest {
             assertEquals(1, s2.size());
             StudySession ss2 = s2.get(0);
             assertEquals("JAPN 100", ss2.getSubject());
-            assertEquals("2025-10-23T16:00", ss2.getStartTime());
-            assertEquals("2025-10-23T19:00", ss2.getEndTime());
+            assertEquals(LocalDateTime.parse("2025-10-23T16:00"), ss2.getStartTime());
+            assertEquals(LocalDateTime.parse("2025-10-23T19:00"), ss2.getEndTime());
             assertEquals("Walter Gage", ss2.getLocation());
 
         } catch (IOException e) {
