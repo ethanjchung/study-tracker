@@ -14,7 +14,7 @@ import java.util.Scanner;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
-// Study tracker application
+// Represents a Study tracker application
 @ExcludeFromJacocoGeneratedReport
 public class StudyTrackerApp {
     private StudyTracker tracker;
@@ -39,18 +39,10 @@ public class StudyTrackerApp {
         while (keepGoing) {
             displayMenu();
             command = input.next().trim().toLowerCase();
-
-            switch (command) {
-                case "q" -> keepGoing = false;
-                case "au" -> doAddUser();
-                case "lsu" -> doListUsers();
-                case "as" -> doAddSession();
-                case "ls" -> doListSessions();
-                case "stats" -> doShowStats();
-                case "topsubj" -> doMostStudiedSubject();
-                case "toploc" -> doMostFrequentLocation();
-                case "lb" -> doLeaderboard();
-                default -> System.out.println("Selection not valid!");
+            if (command.equals("q")) {
+                keepGoing = false;
+            } else {
+                processCommand(command);
             }
         }
         System.out.println("\nGoodbye!");
@@ -388,5 +380,15 @@ public class StudyTrackerApp {
         String bestLocation = locations.get(maxIndex);
         int count = counts.get(maxIndex);
         return String.format("Most frequent location: %s (%d sessions)", bestLocation, count);
+    }
+
+    // EFFECTS: saves the tracker to file
+    private void saveTracker() {
+        //stub
+    }
+
+    // EFFECTS: loads the tracker from file
+    private void loadTracker() {
+        //stub
     }
 }
