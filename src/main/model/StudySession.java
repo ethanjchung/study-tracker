@@ -5,8 +5,10 @@ import java.time.LocalDateTime;
 
 import org.json.JSONObject;
 
+import persistence.Writable;
+
 // Represents a study session with a subject, start time, end time, and location
-public class StudySession {
+public class StudySession implements Writable {
     private String subject;
     private LocalDateTime startTime;
     private LocalDateTime endTime;

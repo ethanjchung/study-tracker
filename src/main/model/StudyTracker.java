@@ -6,8 +6,10 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import persistence.Writable;
+
 // Represents a study tracker that has a list of all users
-public class StudyTracker {
+public class StudyTracker implements Writable {
 
     private List<User> users;
     
