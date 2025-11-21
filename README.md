@@ -1,7 +1,7 @@
 # "Locked In" Tracker
 ## A Studying Tracker Game With Friends
 
-A **Study Tracker Game** to track how long you study each day, and compare your studying time against your friends! This application will track study sessions, each with details such as subject, duration, time, and location. Each sessions will be stored per each user, which can calculate statistics like total hours studied, most active subjects, or longest study streaks, and average studying done per day.  While also tracking your study habits, this application will feature leaderboards comparing friends' daily and weekly totals, and have achievements such as *"Night Owl"* (Studying at least 3 hours past midnight) or *"Locked in"* (Studying for at least 3 hours 7 days in a row). 
+A **Study Tracker Game** to track how long you study each day, and compare your studying time against your friends! This application will track study sessions, each with details such as subject, duration, time, and location. Each sessions will be stored per each user, which can calculate statistics like total hours studied, most active subjects, or longest study streaks, and average studying done per day.  While also tracking your study habits, this application will feature leaderboards comparing friends' daily and weekly totals.
 
 ### Why Use This Application?
 - Encourages study habits, discipline, and motivation
@@ -16,14 +16,23 @@ This idea was founded when my friends and I were studying together, and we got i
 most time studying in the group. So I decided to track our studying for a week, but realized that logging and calculating hours 
 studied everyday into an excel spreadsheet was too much work.
 
-### User Stories
+### User Stories:
 - As a user, I want to be able to create a study session
 - As a user, I want to be able to add the amount of hours studied, the subject(s) of what I studied, what time I studied at, and the location of where I studied into my study session
 - As a user, I want to be able to view my average hours studied per day
 - As a user, I want to be able to see my most studied subject
 - As a user, I want to be able to see the location of where I study the most frequent
 - As a user, I want to be able to view a leaderboard showing who studied the longest out of my friends and I
-
-
 - As a user, I want to have the option to be able to to save all my study sessions and users to file
 - As a user, I want to have the option to reload all my saved study sessions and users from file
+
+### Instructions for End User:
+- You can view the panel that displays the study sessions that have already been added to the user by selecting the user on the left hand panel.
+- You can generate the first and second actions "create a study session and add amount of hours studied, the subject(s) of what I studied, etc." by clicking the clicking the "Add Session" button on the buttons panel, then follow the instructions given.
+- You can generate the third action "view my average hours studied per day" by clicking the "Stats" button on the buttons panel, which will show you your average hours, as well as total hours studied.
+- You can generate the fourth action "view my most studied subject" by clicking the "Top Subject" button on the buttons panel, which shows your top subject, as well as how many hours you have studied that subject.
+- You can generate the fifth action "location where I study the most frequent" by clicking the "Top Location" button on the buttons panel, which shows your most frequent location, including how many sessions you had at that location.
+- You can generate the sixth action "view a leaderboard" by clicking the "Leaderboard" button on the buttons panel, which shows a rank of all users by total hours studied.
+- You can locate my visual component when you run the application, as my visual component is a Splash Screen at the start of the application.
+- You can save the state of my application by clicking the "Save" button on the buttons panel. This will automatically save all users and all study sessions for those users.
+- You can reload the state of my application by clicking the "Load" button on the buttons panel. This will automatically load all users and study sessions from previous save. Although, my application auto-reloads the previous save on start!
