@@ -61,7 +61,6 @@ public class StudyTrackerGUI {
         frame.setLocationRelativeTo(null);
         frame.setLayout(new BorderLayout());
 
-        // optional icon + background
         ImageIcon icon = new ImageIcon("StudyTrackerLogo.png");
         frame.setIconImage(icon.getImage());
         frame.getContentPane().setBackground(new Color(177, 156, 217));
@@ -283,7 +282,6 @@ public class StudyTrackerGUI {
     // Top Subject (equivalent to topsubj)
     // EFFECTS: displays the most studied subject for the selected user,
     // or error if none selected
-
     private void handleTopSubject() {
         String userId = userList.getSelectedValue();
         if (userId == null) {
@@ -396,6 +394,7 @@ public class StudyTrackerGUI {
 
     // HELPERS (copied from StudyTrackerApp) ----------------------------------------
 
+    // EFFECTS: returns average hours per day over the calendar span [minDate..maxDate] of the user's sessions
     private double computeAverageHoursPerDay(User u) {
         ArrayList<StudySession> sessions = (ArrayList<StudySession>) u.getSessions();
         if (sessions.isEmpty()) {
@@ -422,6 +421,7 @@ public class StudyTrackerGUI {
         return (totalMinutes / 60.0) / days;
     }
 
+    // EFFECTS: returns a message about most studied subject of user
     private String mostStudiedSubject(User u) {
         ArrayList<StudySession> sessions = (ArrayList<StudySession>) u.getSessions();
         if (sessions.isEmpty()) {
@@ -463,6 +463,7 @@ public class StudyTrackerGUI {
                 bestSubject, totalMinutes / 60.0);
     }
 
+    // EFFECTS: returns a message about most frequent location
     private String mostFrequentLocation(User u) { 
         ArrayList<StudySession> sessions = (ArrayList<StudySession>) u.getSessions();
         if (sessions.isEmpty()) {
@@ -499,6 +500,8 @@ public class StudyTrackerGUI {
     }
 
     // SPLASH SCREEN -------------------------------------------------------
+
+    //EFFECTS: displays a splash screen with a logo and a welcome message
     private void showSpashScreen() {
         ImageIcon splash = new ImageIcon("./data/StudyTrackerLogo.png");
         JLabel splashLabel = new JLabel(splash);
