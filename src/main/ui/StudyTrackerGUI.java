@@ -537,7 +537,7 @@ public class StudyTrackerGUI {
     private void printEventLog() {
         for (Event e : EventLog.getInstance()) {
             System.out.println(e.toString());
-            System.out.println("---------------------------------------------------------------");
+            System.out.println();
         }
     }
 }

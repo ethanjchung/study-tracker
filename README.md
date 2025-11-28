@@ -42,22 +42,24 @@ A representative example of the log of events when the StudyTracker runs:
 
 Fri Nov 28 00:19:45 PST 2025
 Added user: Bob @bob123
----------------------------------------------------------------
+
 Fri Nov 28 00:19:54 PST 2025
 Added user: Ethan @ethanchung
----------------------------------------------------------------
+
 Fri Nov 28 00:20:16 PST 2025
 Added user: Paul @paulcarter
----------------------------------------------------------------
+
 Fri Nov 28 00:20:40 PST 2025
 Added new study session for Bob (@bob123) at IKB Library
----------------------------------------------------------------
+
 Fri Nov 28 00:21:16 PST 2025
 Added new study session for Bob (@bob123) at Life Building
----------------------------------------------------------------
+
 Fri Nov 28 00:22:11 PST 2025
 Added new study session for Ethan (@ethanchung) at ICICS Building
----------------------------------------------------------------
+
 Fri Nov 28 00:22:36 PST 2025
 Added new study session for Paul (@paulcarter) at Life Building
----------------------------------------------------------------
+
+
+
