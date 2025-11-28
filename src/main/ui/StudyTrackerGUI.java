@@ -2,9 +2,11 @@ package ui;
 
 import model.StudyTracker;
 import model.User;
+import model.EventLog;
 import model.StudySession;
 import persistence.JsonReader;
 import persistence.JsonWriter;
+import model.Event;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -42,7 +44,7 @@ public class StudyTrackerGUI {
 
         setupFrame();
         buildUi();
-        loadTracker(); // loads tracker from previous session (can comment out)
+        //loadTracker(); // loads tracker from previous session (can comment out)
         refreshUserList();
         refreshSessionsForSelectedUser();
         showSpashScreen();
@@ -64,6 +66,13 @@ public class StudyTrackerGUI {
         ImageIcon icon = new ImageIcon("StudyTrackerLogo.png");
         frame.setIconImage(icon.getImage());
         frame.getContentPane().setBackground(new Color(177, 156, 217));
+
+        frame.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                printEventLog();
+            }
+        });
     }
 
     // MODIFIES: this
@@ -135,7 +144,7 @@ public class StudyTrackerGUI {
         JButton loadBtn = new JButton("Load");
         JButton quitBtn = new JButton("Quit");
 
-        panel.add(addUserBtn);
+        panel.add(addUserBtn); // adds button to panel
         panel.add(addSessBtn);
         panel.add(statsBtn);
         panel.add(topSubjBtn);
@@ -145,7 +154,7 @@ public class StudyTrackerGUI {
         panel.add(loadBtn);
         panel.add(quitBtn);
 
-        addUserBtn.addActionListener(e -> handleAddUser());
+        addUserBtn.addActionListener(e -> handleAddUser()); //action listeners
         addSessBtn.addActionListener(e -> handleAddSession());
         statsBtn.addActionListener(e -> handleStats());
         topSubjBtn.addActionListener(e -> handleTopSubject());
@@ -155,7 +164,7 @@ public class StudyTrackerGUI {
         loadBtn.addActionListener(e -> {
             loadTracker();
             refreshUserList();
-            refreshSessionsForSelectedUser();
+            refreshSessionsForSelectedUser(); // loads Tracker and updates GUI
         });
         quitBtn.addActionListener(e -> {
             int res = JOptionPane.showConfirmDialog(
@@ -170,6 +179,8 @@ public class StudyTrackerGUI {
             if (res == JOptionPane.YES_OPTION) {
                 saveTracker();
             }
+            printEventLog();
+
             frame.dispose();
         });
 
@@ -185,8 +196,12 @@ public class StudyTrackerGUI {
     // EFFECTS: prompts user for new user info and adds user to tracker; 
     // does nothing if cancelled or duplicate
     private void handleAddUser() {
-        String userId = JOptionPane.showInputDialog(frame, "Enter userId:").trim();
-        if (userId == null || userId.isEmpty()) {
+        String userId = JOptionPane.showInputDialog(frame, "Enter userId:");
+        if (userId == null) {
+            return;
+        }
+        userId = userId.trim();
+        if (userId.isEmpty()) {
             return;
         }
         if (tracker.findUser(userId) != null) {
@@ -194,8 +209,12 @@ public class StudyTrackerGUI {
             return;
         }
 
-        String displayName = JOptionPane.showInputDialog(frame, "Enter display name:").trim();
-        if (displayName == null || displayName.isEmpty()) {
+        String displayName = JOptionPane.showInputDialog(frame, "Enter display name:");
+        if (displayName == null) {
+            return;
+        }
+        displayName = displayName.trim();
+        if (displayName.isEmpty()) {
             return;
         }
 
@@ -313,7 +332,7 @@ public class StudyTrackerGUI {
             JOptionPane.showMessageDialog(frame, "No users.");
             return;
         }
-        users.sort(Comparator.comparingDouble(User::getTotalHours).reversed());
+        users.sort(Comparator.comparingDouble(User::getTotalHours).reversed()); //reverses the order to largest to least
 
         StringBuilder sb = new StringBuilder("Leaderboard (by total hours):\n");
         int rank = 1;
@@ -511,5 +530,14 @@ public class StudyTrackerGUI {
                 splashLabel,
                 "Welcome to your Study Tracker!",
                 JOptionPane.PLAIN_MESSAGE);
+    }
+
+    // EVENT LOG ------------------------------------------------------------
+
+    private void printEventLog() {
+        for (Event e : EventLog.getInstance()) {
+            System.out.println(e.toString());
+            System.out.println("---------------------------------------------------------------");
+        }
     }
 }

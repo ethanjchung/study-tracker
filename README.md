@@ -36,3 +36,28 @@ studied everyday into an excel spreadsheet was too much work.
 - You can locate my visual component when you run the application, as my visual component is a Splash Screen at the start of the application.
 - You can save the state of my application by clicking the "Save" button on the buttons panel. This will automatically save all users and all study sessions for those users.
 - You can reload the state of my application by clicking the "Load" button on the buttons panel. This will automatically load all users and study sessions from previous save. Although, my application auto-reloads the previous save on start!
+
+### Phase 4: Task 2
+A representative example of the log of events when the StudyTracker runs:
+
+Fri Nov 28 00:19:45 PST 2025
+Added user: Bob @bob123
+---------------------------------------------------------------
+Fri Nov 28 00:19:54 PST 2025
+Added user: Ethan @ethanchung
+---------------------------------------------------------------
+Fri Nov 28 00:20:16 PST 2025
+Added user: Paul @paulcarter
+---------------------------------------------------------------
+Fri Nov 28 00:20:40 PST 2025
+Added new study session for Bob (@bob123) at IKB Library
+---------------------------------------------------------------
+Fri Nov 28 00:21:16 PST 2025
+Added new study session for Bob (@bob123) at Life Building
+---------------------------------------------------------------
+Fri Nov 28 00:22:11 PST 2025
+Added new study session for Ethan (@ethanchung) at ICICS Building
+---------------------------------------------------------------
+Fri Nov 28 00:22:36 PST 2025
+Added new study session for Paul (@paulcarter) at Life Building
+---------------------------------------------------------------

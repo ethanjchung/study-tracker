@@ -21,6 +21,8 @@ public class StudyTracker implements Writable {
     //EFFECTS: adds user to the system
     public void addUser(User user) {
         users.add(user);
+        EventLog.getInstance().logEvent(
+            new Event("Added user: " + user.getDisplayName() + " @" + user.getUserId()));
     }
 
     //returns user with given User ID, null if not found

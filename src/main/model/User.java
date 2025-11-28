@@ -24,6 +24,10 @@ public class User implements Writable {
     //EFFECTS: adds study session to this user's history
     public void addSession(StudySession s) {
         sessions.add(s);
+        String msg = "Added new study session for " + displayName
+                + " (@" + userId + ") at " + s.getLocation();
+                
+        EventLog.getInstance().logEvent(new Event(msg)); // msg to pass checkstyle
     }
 
     //EFFECTS: returns the user's ID
@@ -104,5 +108,4 @@ public class User implements Writable {
         }
         return jsonArray;
     }
-
 }
