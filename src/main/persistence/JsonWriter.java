@@ -5,6 +5,8 @@ import model.StudyTracker;
 import org.json.JSONObject;
 
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 
 // Referenced from the demo given in phase 2
@@ -26,6 +28,14 @@ public class JsonWriter {
     // EFFECTS: opens writer; throws FileNotFoundException if destination file cannot
     // be opened for writing
     public void open() throws FileNotFoundException {
+        try {
+            Path parent = Path.of(destination).toAbsolutePath().getParent();
+            if (parent != null) {
+                Files.createDirectories(parent);
+            }
+        } catch (IOException ignored) {
+            // If we can't create directories, we'll fail below when opening the file.
+        }
         writer = new PrintWriter(new File(destination));
     }
 

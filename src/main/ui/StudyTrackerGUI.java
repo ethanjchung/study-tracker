@@ -13,6 +13,7 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.nio.file.Paths;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -22,7 +23,7 @@ import java.util.Comparator;
 // GUI version of the StudyTracker application.
 public class StudyTrackerGUI {
 
-    private static final String JSON_STORE = "./data/studytracker.json";
+    private static final String JSON_STORE = Paths.get("data", "studytracker.json").toString();
     private static final Color BG_COLOR = new Color(177, 156, 217);
 
     private StudyTracker tracker;

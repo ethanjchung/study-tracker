@@ -16,6 +16,7 @@ import persistence.JsonReader;
 import persistence.JsonWriter;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.nio.file.Paths;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
@@ -27,7 +28,7 @@ public class StudyTrackerApp {
     private LocalDate date;
     private LocalTime startTime;
     private LocalTime endTime;
-    private static final String JSON_STORE = "./data/studytracker.json";
+    private static final String JSON_STORE = Paths.get("data", "studytracker.json").toString();
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
 

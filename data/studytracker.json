@@ -1,0 +1,40 @@
+{"users": [
+    {
+        "sessions": [
+            {
+                "subject": "CPSC 210",
+                "startTime": "2025-11-28T15:00",
+                "location": "IKB Library",
+                "endTime": "2025-11-28T18:00"
+            },
+            {
+                "subject": "CPSC 121",
+                "startTime": "2025-11-28T17:00",
+                "location": "Life Building",
+                "endTime": "2025-11-28T22:00"
+            }
+        ],
+        "displayName": "Bob",
+        "userId": "bob123"
+    },
+    {
+        "sessions": [{
+            "subject": "MATH 200",
+            "startTime": "2025-11-28T12:00",
+            "location": "ICICS Building",
+            "endTime": "2025-11-28T14:00"
+        }],
+        "displayName": "Ethan",
+        "userId": "ethanchung"
+    },
+    {
+        "sessions": [{
+            "subject": "CPSC 210",
+            "startTime": "2025-11-27T13:00",
+            "location": "Life Building",
+            "endTime": "2025-11-27T14:00"
+        }],
+        "displayName": "Paul",
+        "userId": "paulcarter"
+    }
+]}
