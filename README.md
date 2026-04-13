@@ -37,7 +37,6 @@ studied everyday into an excel spreadsheet was too much work.
 - You can save the state of my application by clicking the "Save" button on the buttons panel. This will automatically save all users and all study sessions for those users.
 - You can reload the state of my application by clicking the "Load" button on the buttons panel. This will automatically load all users and study sessions from previous save. Although, my application auto-reloads the previous save on start!
 
-### Phase 4: Task 2
 A representative example of the log of events when the StudyTracker runs:
 
 Fri Nov 28 00:19:45 PST 2025
@@ -60,10 +59,5 @@ Added new study session for Ethan (@ethanchung) at ICICS Building
 
 Fri Nov 28 00:22:36 PST 2025
 Added new study session for Paul (@paulcarter) at Life Building
-
-### Phase 4: Task 3
-If I had more time to work on my project, the main refactoring I would focus on would be to improve the balance between the model and the UI classes. Currently, the GUI is responsible for managing Swing components, handling user interactions, JSON, and includes helper methods for User readability. This makes the class quite large and assigns it too many responsibilities, making the GUI harder to read and more difficult to find errors. 
-
-The main component I would refactor would be the helper methods for statistics and analysis of each user. Currently, methods like computing average study hours, top subjects, and top locations are implemented in the GUI instead of in the model. Moving this logic into helper classes in the model package would reduce coupling, duplication, and improve code readability. Also, it would help distribute responsibilities more evenly across the project and make the system easier to maintain and extend in the future.
 
 
