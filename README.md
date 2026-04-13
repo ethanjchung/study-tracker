@@ -1,7 +1,7 @@
 # "Locked In" Tracker
 ## A Studying Tracker Game With Friends
 
-A **Study Tracker Game** to track how long you study each day, and compare your studying time against your friends! This application will track study sessions, each with details such as subject, duration, time, and location. Each sessions will be stored per each user, which can calculate statistics like total hours studied, most active subjects, or longest study streaks, and average studying done per day.  While also tracking your study habits, this application will feature leaderboards comparing friends' daily and weekly totals.
+A **Study Tracker** to track how long you study each day, and compare your studying time against your friends! This application will track study sessions, each with details such as subject, duration, time, and location. Each sessions will be stored per each user, which can calculate statistics like total hours studied, most active subjects, or longest study streaks, and average studying done per day.  While also tracking your study habits, this application will feature leaderboards comparing friends' daily and weekly totals.
 
 ### Why Use This Application?
 - Encourages study habits, discipline, and motivation
